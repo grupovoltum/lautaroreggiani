@@ -1,0 +1,249 @@
+{
+ "monto": 20000,
+ "reference_date": "2026-12-04",
+ "rules": {
+  "base": {
+   "note": "Sin precio de venta: solo se ajusta al rebalancear"
+  },
+  "quality": {
+   "alarm": 0.75,
+   "note": "Vender 1/3 al llegar al objetivo de analistas"
+  },
+  "risk": {
+   "alarm": 0.7,
+   "sell1": 1.4,
+   "sell2": 2.0,
+   "note": "Vender 1/3 en el menor entre +40% y el objetivo; otro 1/3 en +100%"
+  },
+  "dividend": {
+   "alarm": 0.85,
+   "sell": 169,
+   "note": "Vender 1/3 si el dividendo rinde menos de 3,5% (precio > 169)"
+  }
+ },
+ "rebalance": {
+  "over": 1.5,
+  "under": 0.5
+ },
+ "big_move": 0.05,
+ "dates": [
+  {
+   "date": "2026-12-10",
+   "tranche": 0,
+   "label": "Jue 10/12",
+   "skip": [
+    "MU"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "tranche": 0,
+   "label": "Vie 18/12",
+   "only": "MU"
+  },
+  {
+   "date": "2027-01-11",
+   "tranche": 1,
+   "label": "Lun 11/1"
+  },
+  {
+   "date": "2027-02-11",
+   "tranche": 2,
+   "label": "Jue 11/2"
+  }
+ ],
+ "assets": [
+  {
+   "ticker": "SPY",
+   "name": "S&P 500 (SPY)",
+   "group": "base",
+   "rule": "base",
+   "weight": 27,
+   "tranches": [
+    9,
+    9,
+    9
+   ],
+   "ref": 728.08,
+   "opp": 691.68,
+   "ceil": 764.48,
+   "target": null
+  },
+  {
+   "ticker": "QQQ",
+   "name": "Nasdaq 100 (QQQ)",
+   "group": "base",
+   "rule": "base",
+   "weight": 12,
+   "tranches": [
+    4,
+    4,
+    4
+   ],
+   "ref": 654.41,
+   "opp": 602.06,
+   "ceil": 706.76,
+   "target": null
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet",
+   "group": "quality",
+   "rule": "quality",
+   "weight": 9,
+   "tranches": [
+    3,
+    3,
+    3
+   ],
+   "ref": 285.39,
+   "opp": 262.56,
+   "ceil": 308.22,
+   "target": 394.39
+  },
+  {
+   "ticker": "META",
+   "name": "Meta",
+   "group": "quality",
+   "rule": "quality",
+   "weight": 9,
+   "tranches": [
+    3,
+    3,
+    3
+   ],
+   "ref": 625.7,
+   "opp": 575.64,
+   "ceil": 675.76,
+   "target": 844.26
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon",
+   "group": "quality",
+   "rule": "quality",
+   "weight": 8,
+   "tranches": [
+    3,
+    3,
+    2
+   ],
+   "ref": 254.52,
+   "opp": 234.16,
+   "ceil": 274.88,
+   "target": 330
+  },
+  {
+   "ticker": "NU",
+   "name": "Nu Holdings",
+   "group": "diversification",
+   "rule": "quality",
+   "weight": 6,
+   "tranches": [
+    2,
+    2,
+    2
+   ],
+   "ref": 11.99,
+   "opp": 11.03,
+   "ceil": 12.95,
+   "target": 17.19
+  },
+  {
+   "ticker": "VST",
+   "name": "Vistra",
+   "group": "diversification",
+   "rule": "quality",
+   "weight": 5,
+   "tranches": [
+    2,
+    2,
+    1
+   ],
+   "ref": 129.05,
+   "opp": 118.73,
+   "ceil": 139.37,
+   "target": 197.14
+  },
+  {
+   "ticker": "PEP",
+   "name": "PepsiCo",
+   "group": "diversification",
+   "rule": "dividend",
+   "weight": 4,
+   "tranches": [
+    2,
+    1,
+    1
+   ],
+   "ref": 138.17,
+   "opp": 131.26,
+   "ceil": 148.0,
+   "target": 141.36
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron",
+   "group": "risk",
+   "rule": "risk",
+   "weight": 6,
+   "tranches": [
+    2,
+    2,
+    2
+   ],
+   "ref": 727.08,
+   "opp": 639.83,
+   "ceil": 814.33,
+   "target": 1499.69
+  },
+  {
+   "ticker": "YPF",
+   "name": "YPF",
+   "group": "risk",
+   "rule": "risk",
+   "weight": 5,
+   "tranches": [
+    2,
+    2,
+    1
+   ],
+   "ref": 33.25,
+   "opp": 29.26,
+   "ceil": 37.24,
+   "target": 48.7
+  },
+  {
+   "ticker": "CRDO",
+   "name": "Credo",
+   "group": "risk",
+   "rule": "risk",
+   "weight": 5,
+   "tranches": [
+    2,
+    2,
+    1
+   ],
+   "ref": 102.25,
+   "opp": 89.98,
+   "ceil": 114.52,
+   "target": 269
+  },
+  {
+   "ticker": "PLTR",
+   "name": "Palantir",
+   "group": "risk",
+   "rule": "risk",
+   "weight": 4,
+   "tranches": [
+    2,
+    1,
+    1
+   ],
+   "ref": 177.92,
+   "opp": 156.57,
+   "ceil": 199.27,
+   "target": 223.06
+  }
+ ]
+}
