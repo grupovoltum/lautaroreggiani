@@ -57,7 +57,7 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
   <div class="kpis">
    <div class="kpi"><b class="num" id="kVal">—</b><span id="kValL">Valor de tus posiciones</span></div>
    <div class="kpi"><b class="num" id="kGain">—</b><span>Ganancia o pérdida</span></div>
-   <div class="kpi"><b class="num" id="kAl">—</b><span>Alertas hoy</span></div>
+   <div class="kpi"><b class="num" id="kAl">—</b><span id="kAlL">Alertas hoy</span></div>
   </div>
   <div class="alerts" id="alerts" aria-live="polite"></div>
  </div>
@@ -93,11 +93,11 @@ tr.big td:first-child{box-shadow:inset 4px 0 0 var(--c)}
   <h2>Precios de hoy</h2>
   <div class="scroll">
    <table class="wl" id="wl">
-    <thead><tr><th>Activo</th><th class="r">Precio</th><th class="r">Hoy</th><th class="r">Desde 4/12</th><th>Últimos días</th><th>Qué hacer</th></tr></thead>
+    <thead><tr><th>Activo</th><th class="r">Precio CEDEAR</th><th class="r">Hoy</th><th class="r">Tu resultado</th><th>Últimos días</th><th>Qué hacer</th></tr></thead>
     <tbody></tbody>
    </table>
   </div>
-  <p class="note">Precios de cierre en US$ en Nueva York, actualizados solos cada día hábil a las 19:15 (hora argentina) por GitHub Actions. Si comprás CEDEARs, compará contra estos precios.</p>
+  <p class="note" id="wlNote">Precios de cierre en pesos de cada CEDEAR en BYMA (o calculados con el dólar CCL cuando BYMA no tiene el dato). Se actualizan solos cada noche de día hábil.</p>
  </div>
 </section>
 
@@ -150,21 +150,14 @@ button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
 <section class="band">
  <div class="wrap">
   <h2>Mis posiciones y rebalanceo</h2>
-  <div class="tools">
-   <div><label for="monto">Monto total del plan (US$)</label><input id="monto" type="number" min="0" step="500" value="20000"></div>
-   <button type="button" id="save">Guardar en este navegador</button>
-   <button type="button" id="copy" class="sec">Copiar para el repo</button>
-   <button type="button" id="reset" class="sec">Usar los del repo</button>
-   <span id="saveMsg" aria-live="polite"></span>
-  </div>
+  <p class="mute" id="posSum" style="margin:0 0 12px"></p>
   <div class="scroll">
    <table class="pos" id="pos">
-    <thead><tr><th>Activo</th><th class="r">US$ invertidos</th><th class="r">Precio promedio</th><th class="r">Valor hoy</th><th class="r">Resultado</th><th>Peso actual vs objetivo</th><th>Rebalanceo</th></tr></thead>
+    <thead><tr><th>Activo</th><th class="r">Cantidad</th><th class="r">Invertido</th><th class="r">Valor hoy</th><th class="r">Resultado</th><th>Peso actual vs objetivo</th><th>Rebalanceo</th></tr></thead>
     <tbody></tbody>
    </table>
   </div>
-  <textarea id="copyBox" readonly aria-label="Posiciones en formato para data/holdings.json"></textarea>
-  <p class="note">Cargá lo que vas comprando: dólares invertidos y precio promedio de la acción en Nueva York. "Guardar en este navegador" las recuerda solo en este dispositivo. Para que las alertas diarias de GitHub también las usen, tocá "Copiar para el repo" y pegalo en <code>data/holdings.json</code> (o pedíle a Claude que lo actualice). Con eso se calculan tus precios de venta (+40% y +100% en las de riesgo; objetivo de analistas en las de calidad) y las alarmas de revisión. Rebalanceo: si una pesa más de 1,5 veces su objetivo, vendé la diferencia; revisión en julio y diciembre de 2027. No es asesoramiento financiero.</p>
+  <p class="note">Tus compras están en <code>data/holdings.json</code>: cada compra con fecha, cantidad y pesos pagados. Para sumar una compra nueva, pasale a Claude la captura del broker. Los precios de venta y las alarmas se calculan en dólares (precio en Nueva York) para que la suba del CCL no dispare ventas falsas, y se muestran en pesos. Rebalanceo: si una pesa más de 1,5 veces su objetivo, vendé la diferencia; revisión en julio y diciembre de 2027. No es asesoramiento financiero.</p>
  </div>
 </section>
 
@@ -174,28 +167,29 @@ const G={base:"var(--base)",quality:"var(--cal)",diversification:"var(--div)",ri
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fm=(x,d=2)=>x==null||!isFinite(x)?"—":Number(x).toLocaleString("es-AR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const ars=(x,d=0)=>x==null||!isFinite(x)?"—":"$ "+fm(x,d);
 const pct=x=>(x>0?"+":"")+fm(x*100,1)+"%";
 const today=()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")};
-const LS="cartera2027.holdings";
-const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}};
-const lsSet=v=>{try{v?localStorage.setItem(LS,JSON.stringify(v)):localStorage.removeItem(LS);return true}catch(e){return false}};
 
-let P=null,A=[],M={},H={},repoH={},monto=20000,asOf=null,stale=[];
+let P,A=[],PR={items:{}},PF={items:{}},HO={items:{}},CCL=null;
 
-const cleanH=it=>{const h={};for(const k in (it||{})){const x=it[k]||{};const inv=Number(x.inv),avg=Number(x.avg);if(inv>0&&avg>0)h[k]={inv,avg};}return h};
-const held=a=>!!H[a.ticker];
-const price=a=>M[a.ticker]?.price??null;
+const it=a=>PR.items[a.ticker]||{};
+const ratio=a=>it(a).ratio||a.ratio||null;
+const sameDay=x=>x.ars&&x.ars_date===x.date;
+const pxArs=a=>{const x=it(a);if(sameDay(x))return x.ars;if(x.ars_calc)return x.ars_calc;if(x.ars)return x.ars;return null};
+const usdToArs=(a,v)=>{const r=ratio(a);return v!=null&&CCL&&r?v*CCL/r:null};
+const dayChg=a=>{const x=it(a);if(sameDay(x)&&x.ars_prev)return x.ars/x.ars_prev-1;return x.prev&&x.price?x.price/x.prev-1:null};
+const held=a=>!!PF.items[a.ticker];
 
-// Mismas reglas que scripts/update_prices.py
 const levels=a=>{
- const r=P.rules,avg=H[a.ticker]?.avg||a.ref;
+ const r=P.rules,avg=PF.items[a.ticker]?.avg_usd||a.ref;
  if(a.rule==="base")return{};
  if(a.rule==="dividend")return{x1:r.dividend.sell,al:avg*r.dividend.alarm};
  if(a.rule==="risk")return{x1:Math.min(avg*r.risk.sell1,a.target||Infinity),x2:avg*r.risk.sell2,al:avg*r.risk.alarm};
  return{x1:a.target,al:avg*r.quality.alarm};
 };
 const action=a=>{
- const p=price(a);if(p==null)return{t:"Sin precio",c:"var(--mute)"};
+ const p=it(a).price;if(p==null)return{t:"Sin precio",c:"var(--mute)"};
  const L=levels(a);
  if(held(a)){
   if(L.x2&&p>=L.x2)return{t:"Vender otro 1/3",c:"var(--sell)",lvl:3,lv:L.x2};
@@ -203,85 +197,84 @@ const action=a=>{
   if(L.al&&p<=L.al)return{t:"Revisar: cayó fuerte",c:"var(--down)",lvl:3,lv:L.al};
  }
  if(p<=a.opp)return{t:"Oportunidad de compra",c:"var(--up)",lvl:2};
- if(p<=a.ceil)return{t:"Zona de compra",c:"var(--buy)",lvl:0};
- return{t:"Caro: medio tramo",c:"var(--mute)",lvl:0};
+ if(p<=a.ceil)return{t:held(a)?"Mantener · zona de compra":"Zona de compra",c:"var(--buy)",lvl:0};
+ return{t:held(a)?"Mantener":"Caro: medio tramo",c:"var(--mute)",lvl:0};
 };
 const spark=a=>{
- const h=(M[a.ticker]?.hist||[]).map(Number).filter(isFinite);if(h.length<2)return"";
+ const h=(it(a).hist||[]).map(Number).filter(isFinite);if(h.length<2)return"";
  const lo=Math.min(...h),hi=Math.max(...h),W=110,Hh=34,rg=hi-lo||1;
  const pts=h.map((v,i)=>((i/(h.length-1))*W).toFixed(1)+","+(Hh-3-((v-lo)/rg)*(Hh-6)).toFixed(1)).join(" ");
  return`<svg class="spark" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="${h[h.length-1]>=h[0]?"var(--up)":"var(--down)"}" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts}"/></svg>`;
 };
 const chgHtml=x=>{if(x==null||!isFinite(x))return`<span class="chg flat">—</span>`;const c=x>0.0005?"up":x<-0.0005?"down":"flat";return`<span class="chg ${c}">${c==="up"?"▲":c==="down"?"▼":"■"} ${pct(x)}</span>`};
+const res=h=>h&&h.value_ars?h.value_ars/h.inv_ars-1:null;
 
 const render=()=>{
- if(!P)return;
- const big=P.big_move||0.05;
+ const monto=Number(P.monto_ars)||0,big=P.big_move||0.05;
+ const tot=Number(PF.value_ars)||0,inv=Number(PF.inv_ars)||0,den=Math.max(tot,monto);
+
  $("wl").tBodies[0].innerHTML=A.map(a=>{
-  const m=M[a.ticker]||{},p=price(a),d=m.prev&&p?p/m.prev-1:null,s=p!=null?p/a.ref-1:null,ac=action(a);
-  return`<tr class="${d!=null&&Math.abs(d)>=0.03?"big":""}" style="--c:${d>0?"var(--up)":"var(--down)"}"><td><div class="tk"><i style="background:${G[a.group]}"></i>${esc(a.name)}<small>${esc(a.ticker)} · ${a.weight}% del plan${stale.includes(a.ticker)?" · sin dato hoy":""}</small></div></td><td class="r sc"><span class="px num">${p!=null?"US$ "+fm(p):"—"}</span></td><td class="r">${chgHtml(d)}</td><td class="r"><span class="num ${s>0?"up":s<0?"down":""}">${s==null?"—":pct(s)}</span></td><td class="sp">${spark(a)}</td><td class="ac"><span class="badge" style="--c:${ac.c}">${ac.t}</span></td></tr>`;
+  const px=pxArs(a),d=dayChg(a),ac=action(a),h=PF.items[a.ticker],r=res(h),x=it(a);
+  const sub=ratio(a)?`${esc(a.ticker==="YPF"?"YPFD":a.ticker)} · ${a.weight}% del plan`:`${esc(a.ticker)} · ${a.weight}% · precio por acción`;
+  return`<tr class="${d!=null&&Math.abs(d)>=0.03?"big":""}" style="--c:${d>0?"var(--up)":"var(--down)"}"><td><div class="tk"><i style="background:${G[a.group]}"></i>${esc(a.name)}<small>${sub}</small></div></td><td class="r sc"><span class="px num">${px!=null?ars(px,px<1000?2:0):x.price?ars(x.price*(CCL||0)):"—"}</span></td><td class="r">${chgHtml(d)}</td><td class="r"><span class="num ${r>0?"up":r<0?"down":""}">${r==null?`<span class="mute">sin compra</span>`:(r>0?"▲ ":"▼ ")+pct(r)}</span></td><td class="sp">${spark(a)}</td><td class="ac"><span class="badge" style="--c:${ac.c}">${ac.t}</span></td></tr>`;
  }).join("");
 
- let tot=0;const val={};A.forEach(a=>{if(held(a)&&price(a)){val[a.ticker]=H[a.ticker].inv/H[a.ticker].avg*price(a);tot+=val[a.ticker];}});
- const den=Math.max(tot,monto||0);
  const al=[];
  A.forEach(a=>{
-  const p=price(a),m=M[a.ticker]||{},ac=action(a);if(p==null)return;
-  if(ac.lvl===3)al.push({c:ac.c,tag:ac.t.split(":")[0],txt:`${a.name} está en US$ ${fm(p)}.`,sub:ac.c==="var(--down)"?`Tocó tu alarma (US$ ${fm(ac.lv)}). Fijate si cayó todo el mercado o fue una noticia propia antes de decidir.`:`Llegó a tu precio de venta (US$ ${fm(ac.lv)}). Tomá ganancias de un tercio.`});
-  else if(ac.lvl===2)al.push({c:ac.c,tag:"Oportunidad",txt:`${a.name} está en US$ ${fm(p)}, debajo de US$ ${fm(a.opp)}.`,sub:"En la próxima compra, comprá el tramo completo."});
-  const d=m.prev?p/m.prev-1:0;
-  if(Math.abs(d)>=big)al.push({c:d>0?"var(--up)":"var(--down)",tag:d>0?"Subida fuerte":"Caída fuerte",txt:`${a.name} ${d>0?"subió":"cayó"} ${pct(d)} en el día.`,sub:""});
-  if(val[a.ticker]&&den){const w=val[a.ticker]/den,tw=a.weight/100;if(w>P.rebalance.over*tw)al.push({c:"var(--sell)",tag:"Rebalancear",txt:`${a.name} pesa ${fm(w*100,1)}% y su objetivo es ${a.weight}%.`,sub:`Vendé aproximadamente US$ ${fm(val[a.ticker]-tw*den,0)} para volver al objetivo.`});}
+  const ac=action(a),px=pxArs(a);if(it(a).price==null)return;
+  const now=px!=null?ars(px):"—";
+  if(ac.lvl===3)al.push({c:ac.c,tag:ac.t.split(":")[0],txt:`${a.name} está en ${now}.`,sub:ac.c==="var(--down)"?`Tocó tu alarma (${ars(usdToArs(a,ac.lv))}). Fijate si cayó todo el mercado o fue una noticia propia antes de decidir.`:`Llegó a tu precio de venta (${ars(usdToArs(a,ac.lv))}). Tomá ganancias de un tercio.`});
+  else if(ac.lvl===2)al.push({c:ac.c,tag:"Oportunidad",txt:`${a.name} está en ${now}, debajo de ${ars(usdToArs(a,a.opp))}.`,sub:held(a)?"Si te toca comprar, tramo completo.":"En la próxima compra, comprá el tramo completo."});
+  const d=dayChg(a);
+  if(d!=null&&Math.abs(d)>=big)al.push({c:d>0?"var(--up)":"var(--down)",tag:d>0?"Subida fuerte":"Caída fuerte",txt:`${a.name} ${d>0?"subió":"cayó"} ${pct(d)} en el día.`,sub:""});
+  const h=PF.items[a.ticker];
+  if(h&&h.value_ars&&den){const w=h.value_ars/den,tw=a.weight/100;if(w>P.rebalance.over*tw)al.push({c:"var(--sell)",tag:"Rebalancear",txt:`${a.name} pesa ${fm(w*100,1)}% y su objetivo es ${a.weight}%.`,sub:`Vendé aproximadamente ${ars(h.value_ars-tw*den)} para volver al objetivo.`});}
  });
  $("alerts").innerHTML=al.length?al.map(x=>`<div class="al" style="--c:${x.c}"><span class="tag">${esc(x.tag)}</span><p>${esc(x.txt)}${x.sub?` <small>${esc(x.sub)}</small>`:""}</p></div>`).join(""):`<div class="al" style="--c:var(--buy)"><span class="tag">Todo en orden</span><p>Ningún activo llegó a un precio de venta, de alarma o de oportunidad.</p></div>`;
  $("kAl").textContent=al.length;
 
- const inv=A.reduce((s,a)=>s+(held(a)?H[a.ticker].inv:0),0);
- if(inv>0){$("kVal").textContent="US$ "+fm(tot,0);$("kValL").textContent="Valor de tus posiciones";const g=tot-inv;$("kGain").textContent=(g>=0?"▲ +":"▼ −")+"US$ "+fm(Math.abs(g),0)+" ("+pct(g/inv)+")";$("kGain").className="num "+(g>=0?"up":"down");}
- else{$("kVal").textContent="US$ "+fm(monto,0);$("kValL").textContent="Plan a invertir (todavía sin compras)";$("kGain").textContent="—";$("kGain").className="num";}
+ if(inv>0){$("kVal").textContent=ars(tot);$("kValL").textContent="Valor de tus posiciones · invertiste "+ars(inv);const g=tot-inv;$("kGain").textContent=(g>=0?"▲ +":"▼ −")+ars(Math.abs(g))+" ("+pct(g/inv)+")";$("kGain").className="num "+(g>=0?"up":"down");}
+ else{$("kVal").textContent=ars(monto);$("kValL").textContent="Plan a invertir";$("kGain").textContent="—";}
+ $("kAlL").textContent="Alertas hoy"+(CCL?" · CCL "+ars(CCL,2):"");
 
- const td=today(),D=P.dates,nx=D.find(x=>x.date>=td);
- $("dlist").innerHTML=D.map(x=>`<li class="${x.date<td?"done":""}"><span>${esc(x.label)}</span><span>${x.only?esc(x.only==="MU"?"Micron":x.only):"Tramo "+(x.tranche+1)}</span></li>`).join("");
- if(!nx){$("nextLbl").textContent="";$("nextDate").textContent="Plan completo";$("buys").innerHTML="";$("nextAmt").textContent="";}
+ // compras
+ const td=today(),dates=new Set();Object.values(HO.items||{}).forEach(x=>(x.compras||[]).forEach(c=>dates.add(c.fecha)));
+ const D=P.dates,done=x=>x.date<td||dates.has(x.date),nx=D.find(x=>!done(x));
+ $("dlist").innerHTML=D.map(x=>`<li class="${done(x)?"done":""}"><span>${esc(x.label)}</span><span>${x.only?"Micron":"Tramo "+(x.tranche+1)}</span></li>`).join("");
+ const pend=A.filter(a=>D.some(x=>done(x)&&!x.only&&!(x.skip||[]).includes(a.ticker))&&!held(a));
+ const card=(a,amt,why)=>{const ac=action(a),half=!held(a)&&ac.t.startsWith("Caro");return`<div class="buy" style="--c:${ac.c}"><b><span>${esc(a.name)}</span><span class="num">${ars(half?amt/2:amt)}</span></b><span>${why||(ac.t.startsWith("Oportunidad")?"Tramo completo":half?"Comprá la mitad":"Tramo normal")}${pxArs(a)?" · hoy "+ars(pxArs(a)):""}</span></div>`};
+ let html="";
+ if(!nx){$("nextLbl").textContent="";$("nextDate").textContent="Plan completo";$("nextAmt").textContent="";}
  else{
   const days=Math.round((new Date(nx.date+"T12:00")-new Date(td+"T12:00"))/864e5);
   $("nextLbl").textContent=days===0?"Hoy":"En "+days+(days===1?" día":" días");
   $("nextDate").textContent=nx.label;
   const list=A.filter(a=>nx.only?a.ticker===nx.only:!(nx.skip||[]).includes(a.ticker));
-  $("nextAmt").textContent="Total ≈ US$ "+fm(list.reduce((s,a)=>s+monto*a.tranches[nx.tranche]/100,0),0);
-  $("buys").innerHTML=list.map(a=>{const ac=action(a),amt=monto*a.tranches[nx.tranche]/100,half=ac.t.startsWith("Caro");return`<div class="buy" style="--c:${ac.c}"><b><span>${esc(a.name)}</span><span class="num">US$ ${fm(half?amt/2:amt,0)}</span></b><span>${ac.t.startsWith("Oportunidad")?"Tramo completo":half?"Comprá la mitad":"Tramo normal"}${price(a)?" · hoy US$ "+fm(price(a)):""}</span></div>`}).join("");
+  $("nextAmt").textContent="Total ≈ "+ars(list.reduce((s,a)=>s+monto*a.tranches[nx.tranche]/100,0));
+  html=list.map(a=>card(a,monto*a.tranches[nx.tranche]/100)).join("");
  }
+ if(pend.length)html+=pend.map(a=>card(a,monto*a.tranches[0]/100,"Pendiente del tramo 1")).join("");
+ $("buys").innerHTML=html;
 
- if(!$("pos").contains(document.activeElement)) $("pos").tBodies[0].innerHTML=A.map(a=>{
-  const h=H[a.ticker]||{},p=price(a),ok=held(a),v=val[a.ticker]||0,wt=den?v/den:0,r=ok&&p?p/h.avg-1:null;
-  let rb="—";
-  if(ok&&den){const tw=a.weight/100;rb=wt>P.rebalance.over*tw?`<span class="badge" style="--c:var(--sell)">Vender ≈ US$ ${fm(v-tw*den,0)}</span>`:wt<P.rebalance.under*tw?`<span class="badge" style="--c:var(--buy)">Completar ≈ US$ ${fm(tw*den-v,0)}</span>`:`<span class="mute">En rango</span>`;}
-  return`<tr><td data-l="Activo"><b>${esc(a.name)}</b> <span class="mute">${a.weight}%</span></td><td class="r" data-l="US$ invertidos"><input type="number" min="0" step="10" id="inv-${a.ticker}" value="${h.inv||""}" placeholder="0" aria-label="Dólares invertidos en ${esc(a.name)}"></td><td class="r" data-l="Precio promedio"><input type="number" min="0" step="0.01" id="avg-${a.ticker}" value="${h.avg||""}" placeholder="${a.ref}" aria-label="Precio promedio de ${esc(a.name)}"></td><td class="r num" data-l="Valor hoy">${ok&&p?"US$ "+fm(v,0):"—"}</td><td class="r num ${r>0?"up":r<0?"down":""}" data-l="Resultado">${r==null?"—":(r>0?"▲ ":"▼ ")+pct(r)}</td><td data-l="Peso actual vs objetivo">${ok&&den?`<div class="bar" style="--c:${G[a.group]}"><span style="width:${Math.min(100,wt*100/0.3).toFixed(1)}%"></span><em style="left:${(a.weight/0.3).toFixed(1)}%"></em></div><small class="mute">${fm(wt*100,1)}% vs ${a.weight}%</small>`:`<span class="mute">objetivo ${a.weight}%</span>`}</td><td data-l="Rebalanceo">${rb}</td></tr>`;
- }).join("");
+ $("pos").tBodies[0].innerHTML=A.filter(held).map(a=>{
+  const h=PF.items[a.ticker],r=res(h),g=h.value_ars-h.inv_ars,wt=den?h.value_ars/den:0,tw=a.weight/100;
+  const rb=wt>P.rebalance.over*tw?`<span class="badge" style="--c:var(--sell)">Vender ≈ ${ars(h.value_ars-tw*den)}</span>`:(!nx&&wt<P.rebalance.under*tw)?`<span class="badge" style="--c:var(--buy)">Completar ≈ ${ars(tw*den-h.value_ars)}</span>`:`<span class="mute">${nx?"Según plan":"En rango"}</span>`;
+  return`<tr><td data-l="Activo"><b>${esc(a.name)}</b> <span class="mute">${a.weight}%</span></td><td class="r num" data-l="Cantidad">${fm(h.qty,0)}</td><td class="r num" data-l="Invertido">${ars(h.inv_ars)}</td><td class="r num" data-l="Valor hoy">${ars(h.value_ars)}</td><td class="r num ${g>0?"up":g<0?"down":""}" data-l="Resultado">${r==null?"—":(g>=0?"▲ +":"▼ −")+ars(Math.abs(g))+" ("+pct(r)+")"}</td><td data-l="Peso actual vs objetivo"><div class="bar" style="--c:${G[a.group]}"><span style="width:${Math.min(100,wt*100/0.3).toFixed(1)}%"></span><em style="left:${(a.weight/0.3).toFixed(1)}%"></em></div><small class="mute">${fm(wt*100,1)}% vs ${a.weight}%</small></td><td data-l="Rebalanceo">${rb}</td></tr>`;
+ }).join("")||`<tr><td colspan="7" class="mute">Todavía no hay compras cargadas.</td></tr>`;
+ $("posSum").textContent=inv>0?`Invertiste ${ars(inv)} de ${ars(monto)} del plan (${fm(inv/monto*100,0)}%). Los pesos se miden contra el total del plan mientras se arma la cartera.`:"";
 };
-
-const readNum=id=>{const v=parseFloat($(id)?.value);return isFinite(v)&&v>0?v:0};
-const formH=()=>{const h={};A.forEach(a=>{const inv=readNum("inv-"+a.ticker),avg=readNum("avg-"+a.ticker);if(inv>0&&avg>0)h[a.ticker]={inv,avg};});return h};
-$("monto").addEventListener("input",()=>{monto=readNum("monto");render();});
-$("save").addEventListener("click",()=>{H=formH();const ok=lsSet({items:H,monto});$("saveMsg").textContent=ok?"Guardado en este navegador.":"Este navegador no permite guardar; los datos se perderán al cerrar.";document.activeElement.blur();render();});
-$("reset").addEventListener("click",()=>{lsSet(null);H=repoH;$("saveMsg").textContent="Mostrando las posiciones de data/holdings.json.";document.activeElement.blur();render();});
-$("copy").addEventListener("click",async()=>{
- const json=JSON.stringify({updated:today(),items:formH()},null,1);const box=$("copyBox");box.value=json;box.style.display="block";
- try{await navigator.clipboard.writeText(json);$("saveMsg").textContent="Copiado. Pegalo en data/holdings.json en GitHub.";}
- catch(e){box.select();$("saveMsg").textContent="Seleccioná el texto de abajo y copialo.";}
-});
 
 const get=f=>fetch(f+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(f);return r.json()});
 (async()=>{
  try{P=await get("data/plan.json");}catch(e){$("status").textContent="No se pudo leer data/plan.json.";return;}
- A=P.assets;monto=Number(P.monto)||20000;
- const [pr,ho]=await Promise.allSettled([get("data/prices.json"),get("data/holdings.json")]);
- if(pr.status==="fulfilled"){const it=pr.value.items||{};for(const k in it){const x=it[k];if(isFinite(Number(x.price)))M[k]={price:Number(x.price),prev:Number(x.prev)||null,hist:Array.isArray(x.hist)?x.hist:[]};}asOf=pr.value.asOf;stale=Array.isArray(pr.value.stale)?pr.value.stale:[];}
- repoH=ho.status==="fulfilled"?cleanH(ho.value.items):{};
- const loc=lsGet();H=loc&&loc.items?cleanH(loc.items):repoH;if(loc&&Number(loc.monto)>0)monto=Number(loc.monto);
- $("monto").value=monto;
- const d=asOf?new Date(asOf+"T12:00"):null;
- $("status").innerHTML=d?"Precios al cierre del <b>"+esc(d.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"numeric",year:"numeric"}))+"</b>. Se actualizan solos cada día hábil a las 19:15."+(loc?" Posiciones: las guardadas en este navegador.":""):"Todavía no hay precios cargados.";
+ A=P.assets;
+ const [pr,pf,ho]=await Promise.allSettled([get("data/prices.json"),get("data/portfolio.json"),get("data/holdings.json")]);
+ if(pr.status==="fulfilled")PR=pr.value;
+ if(pf.status==="fulfilled")PF=pf.value;
+ if(ho.status==="fulfilled")HO=ho.value;
+ CCL=PR.ccl?.value||PF.ccl||null;
+ const d=PR.asOf?new Date(PR.asOf+"T12:00"):null;
+ $("status").innerHTML=d?"Precios al cierre del <b>"+esc(d.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"numeric",year:"numeric"}))+"</b>, en pesos. Se actualizan solos cada noche de día hábil.":"Todavía no hay precios cargados.";
  const m=location.hostname.match(/^([^.]+)\.github\.io$/),repo=location.pathname.split("/").filter(Boolean)[0];
  if(m&&repo){$("issuesA").href=`https://github.com/${m[1]}/${repo}/issues?q=label%3Aalerta`;$("alertsLink").hidden=false;}
  render();
