@@ -1,17 +1,11 @@
 {
- "asOf": "2026-12-07",
+ "asOf": "2026-12-08",
  "items": [
   {
-   "type": "Caída fuerte",
-   "ticker": "MU",
-   "name": "Micron",
-   "text": "Micron cayó −6,7% en el día (US$ 678,12)."
-  },
-  {
-   "type": "Caída fuerte",
-   "ticker": "CRDO",
-   "name": "Credo",
-   "text": "Credo cayó −7,1% en el día (US$ 94,99)."
+   "type": "Compra mañana",
+   "ticker": null,
+   "name": null,
+   "text": "Mañana (Jue 10/12) toca comprar: tramo 1. Revisá la página antes de operar."
   }
  ]
 }
