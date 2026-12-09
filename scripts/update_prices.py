@@ -71,7 +71,9 @@ def fetch_closes(tickers, tz, close_hhmm):
 
 def ccl_dolarapi():
     try:
-        with urllib.request.urlopen("https://dolarapi.com/v1/dolares/contadoconliqui", timeout=20) as r:
+        req = urllib.request.Request("https://dolarapi.com/v1/dolares/contadoconliqui",
+                                     headers={"User-Agent": "Mozilla/5.0 (cartera-2027)", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
             d = json.loads(r.read().decode())
         return float(d["venta"])
     except Exception as e:  # noqa: BLE001
@@ -98,8 +100,9 @@ def build_prices(plan, old, ny, ba):
         brows = ba.get(a["ba"]) or []
         if len(brows) >= 2:
             it.update({"ars": brows[-1][1], "ars_prev": brows[-2][1], "ars_date": brows[-1][0]})
-            if a.get("ratio") and it.get("price") and brows[-1][0] == it.get("date"):
-                pairs.append(brows[-1][1] * a["ratio"] / it["price"])
+            ny_on = dict(rows)  # cierre de NY del mismo día que el último de BYMA (feriados distintos)
+            if a.get("ratio") and ny_on.get(brows[-1][0]):
+                pairs.append(brows[-1][1] * a["ratio"] / ny_on[brows[-1][0]])
         items[t] = it
 
     ccl, src = None, None
@@ -115,7 +118,8 @@ def build_prices(plan, old, ny, ba):
         it = items.get(a["ticker"], {})
         ratio = a.get("ratio")
         if not ratio and ccl and it.get("ars") and it.get("price"):
-            r = it["price"] * ccl / it["ars"]
+            ny_px = dict(ny.get(a["ticker"]) or []).get(it.get("ars_date"), it["price"])
+            r = ny_px * ccl / it["ars"]
             ratio = round(r) if r >= 1.5 else round(r, 1)
         it["ratio"] = ratio
         # precio del CEDEAR en pesos: BYMA si es del mismo día; si no, NY × CCL / ratio
