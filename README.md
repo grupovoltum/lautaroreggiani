@@ -1,6 +1,6 @@
 # Cartera 2027
 
-Página para seguir la cartera 2027: precios de cierre de cada día, subas y bajas, próxima compra, precios de venta y alertas de rebalanceo. Se actualiza sola cada día hábil con GitHub Actions y avisa con un *issue* cuando hay algo para hacer.
+Página para seguir la cartera 2027 en pesos: precio de cada CEDEAR, subas y bajas, próxima compra, resultado de tus compras, precios de venta y alertas de rebalanceo. Se actualiza sola cada día hábil con GitHub Actions y avisa con un *issue* cuando hay algo para hacer.
 
 > No es asesoramiento financiero.
 
@@ -10,8 +10,9 @@ Página para seguir la cartera 2027: precios de cierre de cada día, subas y baj
 |---|---|
 | `index.html` | La página (se publica con GitHub Pages). |
 | `data/plan.json` | El plan: activos, pesos, tramos, fechas de compra, precios de entrada, objetivos y reglas de venta. Es la única fuente de esos números: la página y el script leen de acá. |
-| `data/prices.json` | Precios de cierre. Lo actualiza el script todos los días hábiles. |
-| `data/holdings.json` | Tus posiciones: dólares invertidos y precio promedio por activo. Lo completás vos (o Claude). |
+| `data/prices.json` | Precios de cierre en NY (US$), de cada CEDEAR en BYMA (pesos) y el dólar CCL. Lo actualiza el script todos los días hábiles. |
+| `data/portfolio.json` | Tu cartera valuada en pesos (cantidad, invertido, valor hoy, precio promedio). Lo calcula el script. |
+| `data/holdings.json` | Tus compras: fecha, cantidad de CEDEARs y pesos pagados. Lo completa Claude con la captura del broker (o vos). |
 | `data/alerts.json` | Las alertas del último cierre. |
 | `scripts/update_prices.py` | Baja los cierres de Yahoo Finance (con `yfinance`), actualiza los precios y calcula las alertas. |
 | `.github/workflows/actualizar-precios.yml` | Corre el script de lunes a viernes a las 19:15 (hora argentina), guarda los precios y abre un issue si hay alertas. |
@@ -26,25 +27,23 @@ Página para seguir la cartera 2027: precios de cierre de cada día, subas y baj
 
 ## Cargar tus compras
 
-Dos opciones:
-
-- **Desde la página:** en "Mis posiciones" completás dólares invertidos y precio promedio (de la acción en Nueva York) y tocás *Guardar en este navegador*. Eso queda solo en ese dispositivo. Para que las alertas diarias también lo usen, tocá *Copiar para el repo* y pegá el texto en `data/holdings.json` (en GitHub: abrir el archivo → lápiz → pegar → *Commit changes*).
-- **Editando `data/holdings.json` directamente**, con este formato:
+Cada compra va en `data/holdings.json`, dentro de su activo:
 
 ```json
 {
- "updated": "2026-12-10",
  "items": {
-  "SPY": {"inv": 1800, "avg": 728.08},
-  "MU": {"inv": 400, "avg": 731.50}
+  "SPY": {"compras": [
+   {"fecha": "2026-12-09", "cantidad": 118, "ars": 2504863.29}
+  ]}
  }
 }
 ```
 
-`inv` son los dólares invertidos en total y `avg` el precio promedio de compra en US$.
+`cantidad` es la cantidad de CEDEARs (para YPF, acciones YPFD) y `ars` lo que pagaste en pesos. Si comprás más del mismo activo, se agrega otra línea en `compras`. El precio promedio en dólares se calcula solo con el CCL de cada fecha.
 
 ## Reglas que usa (están en `data/plan.json`)
 
+- **Moneda:** todo se muestra en pesos. Los precios de venta y las alarmas se evalúan en dólares (precio en Nueva York), para que una suba del CCL no dispare ventas falsas.
 - **Compra:** debajo de `opp` es oportunidad (tramo completo); hasta `ceil` es compra normal; arriba de `ceil`, medio tramo.
 - **Venta:** calidad (Alphabet, Meta, Amazon, Nu, Vistra) vende 1/3 al llegar al objetivo de analistas. Riesgo (Micron, YPF, Credo, Palantir) vende 1/3 en el menor entre +40% y el objetivo, y otro 1/3 en +100%. PepsiCo vende 1/3 arriba de US$ 169. SPY y QQQ no tienen precio de venta.
 - **Alarma de revisión:** −25% (calidad), −30% (riesgo), −15% (PepsiCo) desde tu precio promedio.
@@ -53,7 +52,9 @@ Dos opciones:
 
 ## Cosas a tener en cuenta
 
-- Son **precios de cierre**, no en tiempo real.
+- Son **precios de cierre**, no en tiempo real. El precio en pesos sale de BYMA (Yahoo, tickers `.BA`); si un CEDEAR no tiene dato, se calcula con precio en NY × CCL ÷ ratio.
+- El CCL se calcula con los CEDEARs de la cartera; si no hay datos, se usa dolarapi.com.
+- Los ratios de los CEDEARs (`ratio` en `data/plan.json`) se dedujeron de tu compra del 9/12. Los que están vacíos se calculan solos.
 - `yfinance` toma datos públicos de Yahoo Finance. Si un día deja de funcionar, la tarea falla y GitHub te avisa por mail; los precios anteriores quedan como estaban.
 - Si el repo es **público**, cualquiera puede ver `data/holdings.json`. Si no querés que se vean tus montos, dejá ese archivo vacío y guardá tus posiciones solo en el navegador (las alertas de GitHub no van a incluir ventas ni rebalanceo).
 - GitHub puede demorar unos minutos el horario programado.

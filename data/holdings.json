@@ -1,4 +1,87 @@
 {
- "updated": null,
- "items": {}
+ "moneda": "ARS",
+ "nota": "Cada compra: fecha, cantidad de CEDEARs (o acciones locales) y pesos pagados.",
+ "items": {
+  "PEP": {
+   "compras": [
+    {
+     "fecha": "2026-12-09",
+     "cantidad": 37,
+     "ars": 496566.16
+    }
+   ]
+  },
+  "PLTR": {
+   "compras": [
+    {
+     "fecha": "2026-12-09",
+     "cantidad": 4,
+     "ars": 429382.14
+    }
+   ]
+  },
+  "YPF": {
+   "compras": [
+    {
+     "fecha": "2026-12-09",
+     "cantidad": 86,
+     "ars": 498789.53
+    }
+   ]
+  },
+  "NU": {
+   "compras": [
+    {
+     "fecha": "2026-12-09",
+     "cantidad": 45,
+     "ars": 493467.53
+    }
+   ]
+  },
+  "AMZN": {
+   "compras": [
+    {
+     "fecha": "2026-12-09",
+     "cantidad": 319,
+     "ars": 1007720.04
+    }
+   ]
+  },
+  "META": {
+   "compras": [
+    {
+     "fecha": "2026-12-09",
+     "cantidad": 20,
+     "ars": 963795.9
+    }
+   ]
+  },
+  "GOOGL": {
+   "compras": [
+    {
+     "fecha": "2026-12-09",
+     "cantidad": 116,
+     "ars": 1003635.48
+    }
+   ]
+  },
+  "QQQ": {
+   "compras": [
+    {
+     "fecha": "2026-12-09",
+     "cantidad": 21,
+     "ars": 1196369.51
+    }
+   ]
+  },
+  "SPY": {
+   "compras": [
+    {
+     "fecha": "2026-12-09",
+     "cantidad": 118,
+     "ars": 2504863.29
+    }
+   ]
+  }
+ }
 }

@@ -1,0 +1,116 @@
+{
+ "asOf": "2026-12-08",
+ "ccl": 1756.0,
+ "inv_ars": 8594589.58,
+ "value_ars": 8567642.9,
+ "items": {
+  "SPY": {
+   "qty": 118,
+   "ratio": 60,
+   "inv_ars": 2504863.29,
+   "inv_usd": 1426.46,
+   "avg_usd": 725.3185,
+   "avg_ars": 21227.65,
+   "value_ars": 2501552.8,
+   "value_usd": 1424.57,
+   "compras": 1,
+   "desde": "2026-12-09"
+  },
+  "QQQ": {
+   "qty": 21,
+   "ratio": 20,
+   "inv_ars": 1196369.51,
+   "inv_usd": 681.3,
+   "avg_usd": 648.8608,
+   "avg_ars": 56969.98,
+   "value_ars": 1197972.09,
+   "value_usd": 682.22,
+   "compras": 1,
+   "desde": "2026-12-09"
+  },
+  "GOOGL": {
+   "qty": 116,
+   "ratio": 58,
+   "inv_ars": 1003635.48,
+   "inv_usd": 571.55,
+   "avg_usd": 285.7732,
+   "avg_ars": 8652.03,
+   "value_ars": 999340.0,
+   "value_usd": 569.1,
+   "compras": 1,
+   "desde": "2026-12-09"
+  },
+  "META": {
+   "qty": 20,
+   "ratio": 24,
+   "inv_ars": 963795.9,
+   "inv_usd": 548.86,
+   "avg_usd": 658.6305,
+   "avg_ars": 48189.79,
+   "value_ars": 966707.2,
+   "value_usd": 550.52,
+   "compras": 1,
+   "desde": "2026-12-09"
+  },
+  "AMZN": {
+   "qty": 319,
+   "ratio": 144,
+   "inv_ars": 1007720.04,
+   "inv_usd": 573.87,
+   "avg_usd": 259.0521,
+   "avg_ars": 3159.0,
+   "value_ars": 1009188.4,
+   "value_usd": 574.71,
+   "compras": 1,
+   "desde": "2026-12-09"
+  },
+  "NU": {
+   "qty": 45,
+   "ratio": 2,
+   "inv_ars": 493467.53,
+   "inv_usd": 281.02,
+   "avg_usd": 12.4897,
+   "avg_ars": 10965.95,
+   "value_ars": 474515.1,
+   "value_usd": 270.23,
+   "compras": 1,
+   "desde": "2026-12-09"
+  },
+  "PEP": {
+   "qty": 37,
+   "ratio": 18,
+   "inv_ars": 496566.16,
+   "inv_usd": 282.78,
+   "avg_usd": 137.5699,
+   "avg_ars": 13420.71,
+   "value_ars": 494870.19,
+   "value_usd": 281.82,
+   "compras": 1,
+   "desde": "2026-12-09"
+  },
+  "YPF": {
+   "qty": 86,
+   "ratio": 10,
+   "inv_ars": 498789.53,
+   "inv_usd": 284.05,
+   "avg_usd": 33.0289,
+   "avg_ars": 5799.88,
+   "value_ars": 491708.44,
+   "value_usd": 280.02,
+   "compras": 1,
+   "desde": "2026-12-09"
+  },
+  "PLTR": {
+   "qty": 4,
+   "ratio": 3,
+   "inv_ars": 429382.14,
+   "inv_usd": 244.52,
+   "avg_usd": 183.3921,
+   "avg_ars": 107345.54,
+   "value_ars": 431788.68,
+   "value_usd": 245.89,
+   "compras": 1,
+   "desde": "2026-12-09"
+  }
+ }
+}
