@@ -1,10 +1,10 @@
 {
  "asOf": "2026-12-08",
- "updated": "2026-12-09T13:30-03:00",
+ "updated": "2026-12-09T13:23-03:00",
  "source": "Yahoo Finance vía yfinance (NY y BYMA)",
  "ccl": {
   "value": 1756.0,
-  "source": "carga inicial (CCL del 7/12, c5n)",
+  "source": "último conocido",
   "date": "2026-12-08"
  },
  "ccl_hist": {
@@ -79,7 +79,10 @@
     724.36
    ],
    "ratio": 60,
-   "ars_calc": 21199.6
+   "ars_calc": 21199.6,
+   "ars": 21000.0,
+   "ars_prev": 21310.0,
+   "ars_date": "2026-12-07"
   },
   "QQQ": {
    "price": 649.73,
@@ -148,7 +151,10 @@
     649.73
    ],
    "ratio": 20,
-   "ars_calc": 57046.29
+   "ars_calc": 57046.29,
+   "ars": 56250.0,
+   "ars_prev": 57475.0,
+   "ars_date": "2026-12-07"
   },
   "GOOGL": {
    "price": 284.55,
@@ -217,7 +223,10 @@
     284.55
    ],
    "ratio": 58,
-   "ars_calc": 8615.0
+   "ars_calc": 8615.0,
+   "ars": 8670.0,
+   "ars_prev": 8620.0,
+   "ars_date": "2026-12-07"
   },
   "META": {
    "price": 660.62,
@@ -355,7 +364,10 @@
     259.43
    ],
    "ratio": 144,
-   "ars_calc": 3163.6
+   "ars_calc": 3163.6,
+   "ars": 3085.0,
+   "ars_prev": 3095.0,
+   "ars_date": "2026-12-07"
   },
   "NU": {
    "price": 12.01,
@@ -424,7 +436,10 @@
     12.01
    ],
    "ratio": 2,
-   "ars_calc": 10544.78
+   "ars_calc": 10544.78,
+   "ars": 10520.0,
+   "ars_prev": 10480.0,
+   "ars_date": "2026-12-07"
   },
   "VST": {
    "price": 131.05,
@@ -492,7 +507,11 @@
     129.21,
     131.05
    ],
-   "ratio": null
+   "ratio": 27,
+   "ars": 8625.0,
+   "ars_prev": 8720.0,
+   "ars_date": "2026-12-07",
+   "ars_calc": 8523.1
   },
   "PEP": {
    "price": 137.1,
@@ -561,7 +580,10 @@
     137.1
    ],
    "ratio": 18,
-   "ars_calc": 13374.87
+   "ars_calc": 13374.87,
+   "ars": 13300.0,
+   "ars_prev": 13440.0,
+   "ars_date": "2026-12-07"
   },
   "MU": {
    "price": 665.15,
@@ -629,7 +651,11 @@
     678.12,
     665.15
    ],
-   "ratio": null
+   "ratio": 5,
+   "ars": 237025.0,
+   "ars_prev": 256325.0,
+   "ars_date": "2026-12-07",
+   "ars_calc": 233600.68
   },
   "YPF": {
    "price": 32.56,
@@ -698,7 +724,10 @@
     32.56
    ],
    "ratio": 10,
-   "ars_calc": 5717.54
+   "ars_calc": 5717.54,
+   "ars": 5685.0,
+   "ars_prev": 5825.0,
+   "ars_date": "2026-12-07"
   },
   "CRDO": {
    "price": 90.85,
@@ -835,7 +864,10 @@
     184.42
    ],
    "ratio": 3,
-   "ars_calc": 107947.17
+   "ars_calc": 107947.17,
+   "ars": 102550.0,
+   "ars_prev": 104125.0,
+   "ars_date": "2026-12-07"
   }
  }
 }
