@@ -97,7 +97,7 @@ tr.big td:first-child{box-shadow:inset 4px 0 0 var(--c)}
     <tbody></tbody>
    </table>
   </div>
-  <p class="note" id="wlNote">Precios de cierre en pesos de cada CEDEAR en BYMA (o calculados con el dólar CCL cuando BYMA no tiene el dato). Se actualizan solos cada noche de día hábil.</p>
+  <p class="note" id="wlNote">Precios en pesos de cada CEDEAR en BYMA (o calculados con el dólar CCL cuando BYMA no tiene el dato). Se actualizan solos cada hora en horario de mercado.</p>
  </div>
 </section>
 
@@ -274,7 +274,8 @@ const get=f=>fetch(f+"?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)thro
  if(ho.status==="fulfilled")HO=ho.value;
  CCL=PR.ccl?.value||PF.ccl||null;
  const d=PR.asOf?new Date(PR.asOf+"T12:00"):null;
- $("status").innerHTML=d?"Precios al cierre del <b>"+esc(d.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"numeric",year:"numeric"}))+"</b>, en pesos. Se actualizan solos cada noche de día hábil.":"Todavía no hay precios cargados.";
+ const up=PR.updated?new Date(PR.updated):null;
+ $("status").innerHTML=d?"Precios del <b>"+esc(d.toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"numeric",year:"numeric"}))+"</b>, en pesos"+(up?" · última actualización <b>"+esc(up.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"}))+"</b>":"")+". Se actualizan solos cada hora en horario de mercado (con unos 15 minutos de demora).":"Todavía no hay precios cargados.";
  const m=location.hostname.match(/^([^.]+)\.github\.io$/),repo=location.pathname.split("/").filter(Boolean)[0];
  if(m&&repo){$("issuesA").href=`https://github.com/${m[1]}/${repo}/issues?q=label%3Aalerta`;$("alertsLink").hidden=false;}
  render();
