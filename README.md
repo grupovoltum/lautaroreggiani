@@ -45,7 +45,7 @@ Cada compra va en `data/holdings.json`, dentro de su activo:
 
 - **Moneda:** todo se muestra en pesos. Los precios de venta y las alarmas se evalúan en dólares (precio en Nueva York), para que una suba del CCL no dispare ventas falsas.
 - **Compra:** debajo de `opp` es oportunidad (tramo completo); hasta `ceil` es compra normal; arriba de `ceil`, medio tramo.
-- **Venta:** calidad (Alphabet, Meta, Amazon, Nu, Vistra) vende 1/3 al llegar al objetivo de analistas. Riesgo (Micron, YPF, Credo, Palantir) vende 1/3 en el menor entre +40% y el objetivo, y otro 1/3 en +100%. PepsiCo vende 1/3 arriba de US$ 169. SPY y QQQ no tienen precio de venta.
+- **Venta:** calidad (Alphabet, Meta, Amazon, Nu) vende 1/3 al llegar al objetivo de analistas. Riesgo (Micron, YPF, Palantir) vende 1/3 en el menor entre +40% y el objetivo, y otro 1/3 en +100%. PepsiCo vende 1/3 arriba de US$ 169. SPY y QQQ no tienen precio de venta.
 - **Alarma de revisión:** −25% (calidad), −30% (riesgo), −15% (PepsiCo) desde tu precio promedio.
 - **Rebalanceo:** si un activo pesa más de 1,5 veces su objetivo, vender la diferencia. Mientras se arma la cartera, el peso se mide contra el monto total del plan.
 - **Movimiento fuerte:** ±5% en el día.
