@@ -1,11 +1,11 @@
 {
- "asOf": "2026-12-08",
+ "asOf": "2026-12-10",
  "items": [
   {
-   "type": "Compra mañana",
-   "ticker": null,
-   "name": null,
-   "text": "Mañana (Jue 10/12) toca comprar: tramo 1. Revisá la página antes de operar."
+   "type": "Caída fuerte",
+   "ticker": "NU",
+   "name": "Nu Holdings",
+   "text": "Nu Holdings cayó −6,1% en el día ($ 10.760)."
   }
  ]
 }
