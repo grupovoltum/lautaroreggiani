@@ -1,17 +1,23 @@
 {
- "asOf": "2026-12-09",
+ "asOf": "2026-12-10",
  "items": [
   {
-   "type": "Subida fuerte",
+   "type": "Caída fuerte",
    "ticker": "NU",
    "name": "Nu Holdings",
-   "text": "Nu Holdings subió +8,5% en el día ($ 11.370)."
+   "text": "Nu Holdings cayó −6,1% en el día ($ 10.760)."
   },
   {
-   "type": "Subida fuerte",
-   "ticker": "MU",
-   "name": "Micron",
-   "text": "Micron subió +11,1% en el día ($ 255.400)."
+   "type": "Oportunidad",
+   "ticker": "CRDO",
+   "name": "Credo",
+   "text": "Credo cerró en US$ 86,78, debajo de US$ 89,98 en NY: en la próxima compra, tramo completo."
+  },
+  {
+   "type": "Caída fuerte",
+   "ticker": "CRDO",
+   "name": "Credo",
+   "text": "Credo cayó −7,9% en el día (US$ 86,78)."
   }
  ]
 }
