@@ -2,8 +2,9 @@ name: Actualizar precios
 
 on:
   schedule:
-    # 22:15 UTC = 19:15 en Argentina, de lunes a viernes (después del cierre de Wall Street)
-    - cron: "15 22 * * 1-5"
+    # Cada hora de lunes a viernes, de 11:05 a 19:05 en Argentina (14:05-22:05 UTC):
+    # cubre BYMA, Wall Street y el cierre final de las 19:05.
+    - cron: "5 14-22 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
@@ -39,7 +40,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Sin cambios"
           else
-            git commit -m "Precios al cierre ${{ steps.upd.outputs.as_of }}"
+            git commit -m "Precios ${{ steps.upd.outputs.as_of }} (actualización automática)"
             git push
           fi
 

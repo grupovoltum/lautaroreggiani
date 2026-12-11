@@ -15,7 +15,7 @@ Página para seguir la cartera 2027 en pesos: precio de cada CEDEAR, subas y baj
 | `data/holdings.json` | Tus compras: fecha, cantidad de CEDEARs y pesos pagados. Lo completa Claude con la captura del broker (o vos). |
 | `data/alerts.json` | Las alertas del último cierre. |
 | `scripts/update_prices.py` | Baja los cierres de Yahoo Finance (con `yfinance`), actualiza los precios y calcula las alertas. |
-| `.github/workflows/actualizar-precios.yml` | Corre el script de lunes a viernes a las 19:15 (hora argentina), guarda los precios y abre un issue si hay alertas. |
+| `.github/workflows/actualizar-precios.yml` | Corre el script cada hora de lunes a viernes (11:05 a 19:05, hora argentina), guarda los precios y abre un issue solo con las alertas nuevas del día. |
 
 ## Puesta en marcha (una sola vez)
 

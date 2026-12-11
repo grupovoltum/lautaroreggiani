@@ -62,8 +62,7 @@ def fetch_closes(tickers, tz, close_hhmm):
         if t not in close:
             continue
         rows = [(i.date().isoformat(), round(float(v), 2)) for i, v in close[t].dropna().items()]
-        if rows and rows[-1][0] == now.date().isoformat() and now < cutoff:
-            rows = rows[:-1]  # rueda en curso: no es un cierre
+        # la rueda en curso se conserva: es el precio "en vivo" (con la demora de Yahoo)
         if rows:
             out[t] = rows
     return out
@@ -225,13 +224,13 @@ def compute_alerts(plan, prices, port, today):
         if t in held:
             x1, x2, al = levels(a, plan, held[t]["avg_usd"])
             if x2 and p >= x2:
-                add("Vender otro 1/3", a, f"{a['name']} cerró en {now_ars} y llegó a tu segundo precio de venta ({to_ars(a, x2)}).")
+                add("Vender otro 1/3", a, f"{a['name']} cotiza en {now_ars} y llegó a tu segundo precio de venta ({to_ars(a, x2)}).")
             elif x1 and p >= x1:
-                add("Vender 1/3", a, f"{a['name']} cerró en {now_ars} y llegó a tu precio de venta ({to_ars(a, x1)}). Tomá ganancias de un tercio.")
+                add("Vender 1/3", a, f"{a['name']} cotiza en {now_ars} y llegó a tu precio de venta ({to_ars(a, x1)}). Tomá ganancias de un tercio.")
             elif al and p <= al:
-                add("Revisar", a, f"{a['name']} cerró en {now_ars}, debajo de tu alarma ({to_ars(a, al)}). Fijate si cayó todo el mercado o fue una noticia propia.")
+                add("Revisar", a, f"{a['name']} cotiza en {now_ars}, debajo de tu alarma ({to_ars(a, al)}). Fijate si cayó todo el mercado o fue una noticia propia.")
         if p <= a["opp"]:
-            add("Oportunidad", a, f"{a['name']} cerró en {now_ars}, debajo de {to_ars(a, a['opp'])}: en la próxima compra, tramo completo.")
+            add("Oportunidad", a, f"{a['name']} cotiza en {now_ars}, debajo de {to_ars(a, a['opp'])}: en la próxima compra, tramo completo.")
         prev = it.get("prev")
         if prev:
             d = p / prev - 1
@@ -280,7 +279,7 @@ def main():
     plan = load("plan.json")
     old = load("prices.json", {"items": {}})
     holdings = load("holdings.json", {"items": {}})
-    last_alerts = load("alerts.json", {}).get("asOf")
+    prev_alerts = load("alerts.json", {})
 
     ny = fetch_closes([a["ticker"] for a in plan["assets"]], NY, (16, 20))
     if not ny:
@@ -295,18 +294,19 @@ def main():
     save("portfolio.json", port)
     print(f"Cierre {prices['asOf']} · CCL {prices['ccl']}")
 
-    if prices["asOf"] == last_alerts:
-        print("Las alertas de este cierre ya se enviaron.")
-        set_output(has_alerts="false", as_of=prices["asOf"])
-        return
     today = dt.datetime.now(ART).date()
     alerts = compute_alerts(plan, prices, port, today)
-    save("alerts.json", {"asOf": prices["asOf"], "items": alerts})
-    (ROOT / "alerts.md").write_text(alerts_markdown(alerts, prices["asOf"], prices["ccl"]["value"]), encoding="utf-8")
-    print(f"Alertas: {len(alerts)}")
-    for x in alerts:
+    # no repetir: dentro del mismo día solo se avisa lo que todavía no se avisó
+    keyf = lambda x: f"{x['type']}|{x['ticker']}"
+    sent = set(prev_alerts.get("sent", [])) if prev_alerts.get("asOf") == prices["asOf"] else set()
+    nuevas = [x for x in alerts if keyf(x) not in sent]
+    save("alerts.json", {"asOf": prices["asOf"], "items": alerts, "sent": sorted(sent | {keyf(x) for x in alerts})})
+    print(f"Alertas: {len(alerts)} ({len(nuevas)} nuevas)")
+    for x in nuevas:
         print(f"- {x['type']}: {x['text']}")
-    set_output(has_alerts="true" if alerts else "false", as_of=prices["asOf"])
+    if nuevas:
+        (ROOT / "alerts.md").write_text(alerts_markdown(nuevas, prices["asOf"], prices["ccl"]["value"]), encoding="utf-8")
+    set_output(has_alerts="true" if nuevas else "false", as_of=prices["asOf"])
 
 
 if __name__ == "__main__":
