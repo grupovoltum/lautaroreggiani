@@ -1,11 +1,21 @@
 {
- "asOf": "2026-12-10",
+ "asOf": "2026-12-11",
  "items": [
   {
-   "type": "Caída fuerte",
-   "ticker": "NU",
-   "name": "Nu Holdings",
-   "text": "Nu Holdings cayó −6,1% en el día ($ 10.760)."
+   "type": "Subida fuerte",
+   "ticker": "META",
+   "name": "Meta",
+   "text": "Meta subió +5,9% en el día ($ 50.414)."
+  },
+  {
+   "type": "Subida fuerte",
+   "ticker": "MU",
+   "name": "Micron",
+   "text": "Micron subió +6,6% en el día ($ 266.421)."
   }
+ ],
+ "sent": [
+  "Subida fuerte|META",
+  "Subida fuerte|MU"
  ]
 }
