@@ -1,6 +1,5 @@
 {
  "moneda": "ARS",
- "nota": "Cada compra: fecha, cantidad de CEDEARs (o acciones locales) y pesos pagados.",
  "items": {
   "PEP": {
    "compras": [
@@ -8,6 +7,11 @@
      "fecha": "2026-12-09",
      "cantidad": 37,
      "ars": 496566.16
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 16,
+     "ars": 218554.3
     }
    ]
   },
@@ -17,6 +21,11 @@
      "fecha": "2026-12-09",
      "cantidad": 4,
      "ars": 429382.14
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 1,
+     "ars": 107295.23
     }
    ]
   },
@@ -26,6 +35,11 @@
      "fecha": "2026-12-09",
      "cantidad": 86,
      "ars": 498789.53
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 35,
+     "ars": 211446.56
     }
    ]
   },
@@ -35,6 +49,11 @@
      "fecha": "2026-12-09",
      "cantidad": 45,
      "ars": 493467.53
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 20,
+     "ars": 222739.47
     }
    ]
   },
@@ -44,6 +63,11 @@
      "fecha": "2026-12-09",
      "cantidad": 319,
      "ars": 1007720.04
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 16,
+     "ars": 50262.26
     }
    ]
   },
@@ -62,6 +86,11 @@
      "fecha": "2026-12-09",
      "cantidad": 116,
      "ars": 1003635.48
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 6,
+     "ars": 50282.38
     }
    ]
   },
@@ -71,6 +100,11 @@
      "fecha": "2026-12-09",
      "cantidad": 21,
      "ars": 1196369.51
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 4,
+     "ars": 230083.64
     }
    ]
   },
@@ -80,8 +114,19 @@
      "fecha": "2026-12-09",
      "cantidad": 118,
      "ars": 2504863.29
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 32,
+     "ars": 672524.3
     }
    ]
   }
+ },
+ "fondo": {
+  "nombre": "Cocos Pesos Plus",
+  "ars": 5359518.0,
+  "fecha": "2026-12-14",
+  "nota": "Efectivo reservado para Micron (18/12) y la tanda del 11/1"
  }
 }
