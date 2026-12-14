@@ -234,7 +234,7 @@
     }
   ],
   "moneda": "ARS",
-  "monto_ars": 28600000,
-  "monto_nota": "Estimado a partir de la compra del 9/12 (8,59 M en el 30% del plan). Cambialo si tu total es otro.",
+  "monto_ars": 35200000,
+  "monto_nota": "US$ 20.000 al CCL de ~$1.760. Cambialo si tu total es otro.",
   "ratio_nota": "Ratios CEDEAR inferidos de tus compras del 9/12; los vacíos se calculan solos con el precio en BYMA."
 }

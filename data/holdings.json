@@ -1,6 +1,6 @@
 {
  "moneda": "ARS",
- "nota": "Cada compra: fecha, cantidad de CEDEARs (o acciones locales) y pesos pagados.",
+ "nota": "Las compras con estimado=true salen de la captura del portfolio del 14/12 (cantidad y costo aproximados). Reemplazalas con los datos reales de Actividad.",
  "items": {
   "PEP": {
    "compras": [
@@ -8,6 +8,12 @@
      "fecha": "2026-12-09",
      "cantidad": 37,
      "ars": 496566.16
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 21,
+     "ars": 275940.0,
+     "estimado": true
     }
    ]
   },
@@ -17,6 +23,12 @@
      "fecha": "2026-12-09",
      "cantidad": 4,
      "ars": 429382.14
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 1,
+     "ars": 106050.0,
+     "estimado": true
     }
    ]
   },
@@ -26,6 +38,12 @@
      "fecha": "2026-12-09",
      "cantidad": 86,
      "ars": 498789.53
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 47,
+     "ars": 273070.0,
+     "estimado": true
     }
    ]
   },
@@ -35,6 +53,12 @@
      "fecha": "2026-12-09",
      "cantidad": 45,
      "ars": 493467.53
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 24,
+     "ars": 258240.0,
+     "estimado": true
     }
    ]
   },
@@ -44,6 +68,12 @@
      "fecha": "2026-12-09",
      "cantidad": 319,
      "ars": 1007720.04
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 41,
+     "ars": 126075.0,
+     "estimado": true
     }
    ]
   },
@@ -53,6 +83,12 @@
      "fecha": "2026-12-09",
      "cantidad": 20,
      "ars": 963795.9
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 1,
+     "ars": 50413.53,
+     "estimado": true
     }
    ]
   },
@@ -62,6 +98,12 @@
      "fecha": "2026-12-09",
      "cantidad": 116,
      "ars": 1003635.48
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 16,
+     "ars": 130800.0,
+     "estimado": true
     }
    ]
   },
@@ -71,6 +113,12 @@
      "fecha": "2026-12-09",
      "cantidad": 21,
      "ars": 1196369.51
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 6,
+     "ars": 334200.0,
+     "estimado": true
     }
    ]
   },
@@ -80,6 +128,12 @@
      "fecha": "2026-12-09",
      "cantidad": 118,
      "ars": 2504863.29
+    },
+    {
+     "fecha": "2026-12-14",
+     "cantidad": 43,
+     "ars": 885800.0,
+     "estimado": true
     }
    ]
   }
