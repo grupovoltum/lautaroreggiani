@@ -1,6 +1,5 @@
 {
  "moneda": "ARS",
- "nota": "Las compras con estimado=true salen de la captura del portfolio del 14/12 (cantidad y costo aproximados). Reemplazalas con los datos reales de Actividad.",
  "items": {
   "PEP": {
    "compras": [
@@ -11,9 +10,8 @@
     },
     {
      "fecha": "2026-12-14",
-     "cantidad": 21,
-     "ars": 275940.0,
-     "estimado": true
+     "cantidad": 16,
+     "ars": 218554.3
     }
    ]
   },
@@ -27,8 +25,7 @@
     {
      "fecha": "2026-12-14",
      "cantidad": 1,
-     "ars": 106050.0,
-     "estimado": true
+     "ars": 107295.23
     }
    ]
   },
@@ -41,9 +38,8 @@
     },
     {
      "fecha": "2026-12-14",
-     "cantidad": 47,
-     "ars": 273070.0,
-     "estimado": true
+     "cantidad": 35,
+     "ars": 211446.56
     }
    ]
   },
@@ -56,9 +52,8 @@
     },
     {
      "fecha": "2026-12-14",
-     "cantidad": 24,
-     "ars": 258240.0,
-     "estimado": true
+     "cantidad": 20,
+     "ars": 222739.47
     }
    ]
   },
@@ -71,9 +66,8 @@
     },
     {
      "fecha": "2026-12-14",
-     "cantidad": 41,
-     "ars": 126075.0,
-     "estimado": true
+     "cantidad": 16,
+     "ars": 50262.26
     }
    ]
   },
@@ -83,12 +77,6 @@
      "fecha": "2026-12-09",
      "cantidad": 20,
      "ars": 963795.9
-    },
-    {
-     "fecha": "2026-12-14",
-     "cantidad": 1,
-     "ars": 50413.53,
-     "estimado": true
     }
    ]
   },
@@ -101,9 +89,8 @@
     },
     {
      "fecha": "2026-12-14",
-     "cantidad": 16,
-     "ars": 130800.0,
-     "estimado": true
+     "cantidad": 6,
+     "ars": 50282.38
     }
    ]
   },
@@ -116,9 +103,8 @@
     },
     {
      "fecha": "2026-12-14",
-     "cantidad": 6,
-     "ars": 334200.0,
-     "estimado": true
+     "cantidad": 4,
+     "ars": 230083.64
     }
    ]
   },
@@ -131,11 +117,16 @@
     },
     {
      "fecha": "2026-12-14",
-     "cantidad": 43,
-     "ars": 885800.0,
-     "estimado": true
+     "cantidad": 32,
+     "ars": 672524.3
     }
    ]
   }
+ },
+ "fondo": {
+  "nombre": "Cocos Pesos Plus",
+  "ars": 5359518.0,
+  "fecha": "2026-12-14",
+  "nota": "Efectivo reservado para Micron (18/12) y la tanda del 11/1"
  }
 }
