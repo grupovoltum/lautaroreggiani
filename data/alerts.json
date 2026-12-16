@@ -1,5 +1,14 @@
 {
- "asOf": "2026-12-14",
- "items": [],
- "sent": []
+ "asOf": "2026-12-16",
+ "items": [
+  {
+   "type": "Subida fuerte",
+   "ticker": "MU",
+   "name": "Micron",
+   "text": "Micron subió +7,9% en el día ($ 282.000)."
+  }
+ ],
+ "sent": [
+  "Subida fuerte|MU"
+ ]
 }
