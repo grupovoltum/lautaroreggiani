@@ -1,14 +1,14 @@
 {
- "asOf": "2026-12-16",
+ "asOf": "2026-12-15",
  "items": [
   {
-   "type": "Subida fuerte",
-   "ticker": "MU",
-   "name": "Micron",
-   "text": "Micron subió +7,9% en el día ($ 282.000)."
+   "type": "Oportunidad",
+   "ticker": "SPY",
+   "name": "S&P 500 (SPY)",
+   "text": "S&P 500 (SPY) cotiza en $ 20.041, debajo de $ 20.131: en la próxima compra, tramo completo."
   }
  ],
  "sent": [
-  "Subida fuerte|MU"
+  "Oportunidad|SPY"
  ]
 }
