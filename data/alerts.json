@@ -1,14 +1,35 @@
 {
- "asOf": "2026-12-15",
+ "asOf": "2026-12-17",
  "items": [
   {
-   "type": "Oportunidad",
-   "ticker": "SPY",
-   "name": "S&P 500 (SPY)",
-   "text": "S&P 500 (SPY) cotiza en $ 20.041, debajo de $ 20.131: en la próxima compra, tramo completo."
+   "type": "Subida fuerte",
+   "ticker": "GOOGL",
+   "name": "Alphabet",
+   "text": "Alphabet subió +5,2% en el día ($ 8.400)."
+  },
+  {
+   "type": "Subida fuerte",
+   "ticker": "YPF",
+   "name": "YPF",
+   "text": "YPF subió +7,3% en el día ($ 6.340)."
+  },
+  {
+   "type": "Subida fuerte",
+   "ticker": "PLTR",
+   "name": "Palantir",
+   "text": "Palantir subió +5,7% en el día ($ 112.200)."
+  },
+  {
+   "type": "Compra mañana",
+   "ticker": null,
+   "name": null,
+   "text": "Mañana (Vie 18/12) toca comprar: Micron. Revisá la página antes de operar."
   }
  ],
  "sent": [
-  "Oportunidad|SPY"
+  "Compra mañana|None",
+  "Subida fuerte|GOOGL",
+  "Subida fuerte|PLTR",
+  "Subida fuerte|YPF"
  ]
 }
