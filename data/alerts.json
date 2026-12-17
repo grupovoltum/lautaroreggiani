@@ -5,19 +5,25 @@
    "type": "Subida fuerte",
    "ticker": "GOOGL",
    "name": "Alphabet",
-   "text": "Alphabet subió +5,2% en el día ($ 8.400)."
+   "text": "Alphabet subió +5,2% en el día ($ 8.420)."
+  },
+  {
+   "type": "Subida fuerte",
+   "ticker": "MU",
+   "name": "Micron",
+   "text": "Micron subió +7,2% en el día ($ 297.150)."
   },
   {
    "type": "Subida fuerte",
    "ticker": "YPF",
    "name": "YPF",
-   "text": "YPF subió +7,3% en el día ($ 6.340)."
+   "text": "YPF subió +6,7% en el día ($ 6.310)."
   },
   {
    "type": "Subida fuerte",
    "ticker": "PLTR",
    "name": "Palantir",
-   "text": "Palantir subió +5,7% en el día ($ 112.200)."
+   "text": "Palantir subió +6,5% en el día ($ 113.175)."
   },
   {
    "type": "Compra mañana",
@@ -29,6 +35,7 @@
  "sent": [
   "Compra mañana|None",
   "Subida fuerte|GOOGL",
+  "Subida fuerte|MU",
   "Subida fuerte|PLTR",
   "Subida fuerte|YPF"
  ]
