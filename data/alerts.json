@@ -1,42 +1,14 @@
 {
- "asOf": "2026-12-17",
+ "asOf": "2026-12-18",
  "items": [
   {
-   "type": "Subida fuerte",
-   "ticker": "GOOGL",
-   "name": "Alphabet",
-   "text": "Alphabet subió +5,2% en el día ($ 8.420)."
-  },
-  {
-   "type": "Subida fuerte",
+   "type": "Caída fuerte",
    "ticker": "MU",
    "name": "Micron",
-   "text": "Micron subió +7,2% en el día ($ 297.150)."
-  },
-  {
-   "type": "Subida fuerte",
-   "ticker": "YPF",
-   "name": "YPF",
-   "text": "YPF subió +6,7% en el día ($ 6.310)."
-  },
-  {
-   "type": "Subida fuerte",
-   "ticker": "PLTR",
-   "name": "Palantir",
-   "text": "Palantir subió +6,5% en el día ($ 113.175)."
-  },
-  {
-   "type": "Compra mañana",
-   "ticker": null,
-   "name": null,
-   "text": "Mañana (Vie 18/12) toca comprar: Micron. Revisá la página antes de operar."
+   "text": "Micron cayó −5,9% en el día ($ 281.400)."
   }
  ],
  "sent": [
-  "Compra mañana|None",
-  "Subida fuerte|GOOGL",
-  "Subida fuerte|MU",
-  "Subida fuerte|PLTR",
-  "Subida fuerte|YPF"
+  "Caída fuerte|MU"
  ]
 }
