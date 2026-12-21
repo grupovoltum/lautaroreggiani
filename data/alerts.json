@@ -1,14 +1,5 @@
 {
- "asOf": "2026-12-18",
- "items": [
-  {
-   "type": "Caída fuerte",
-   "ticker": "MU",
-   "name": "Micron",
-   "text": "Micron cayó −6,2% en el día ($ 282.025)."
-  }
- ],
- "sent": [
-  "Caída fuerte|MU"
- ]
+ "asOf": "2026-12-21",
+ "items": [],
+ "sent": []
 }
