@@ -1,8 +1,8 @@
 {
- "asOf": "2026-12-31",
+ "asOf": "2026-12-30",
  "ccl": 1745.23,
  "inv_ars": 10903559.85,
- "value_ars": 11071250.62,
+ "value_ars": 11163849.0,
  "items": {
   "SPY": {
    "qty": 150,
@@ -11,8 +11,8 @@
    "inv_usd": 1811.81,
    "avg_usd": 724.7226,
    "avg_ars": 21182.58,
-   "value_ars": 3153195.0,
-   "value_usd": 1806.75,
+   "value_ars": 3190500.0,
+   "value_usd": 1824.03,
    "compras": 2,
    "desde": "2026-12-09"
   },
@@ -23,8 +23,8 @@
    "inv_usd": 813.78,
    "avg_usd": 651.0232,
    "avg_ars": 57058.13,
-   "value_ars": 1443850.5,
-   "value_usd": 827.31,
+   "value_ars": 1463125.0,
+   "value_usd": 837.04,
    "compras": 2,
    "desde": "2026-12-09"
   },
@@ -35,8 +35,8 @@
    "inv_usd": 601.9,
    "avg_usd": 286.1483,
    "avg_ars": 8638.67,
-   "value_ars": 1029678.78,
-   "value_usd": 590.0,
+   "value_ars": 1034560.0,
+   "value_usd": 593.28,
    "compras": 2,
    "desde": "2026-12-09"
   },
@@ -47,8 +47,8 @@
    "inv_usd": 550.68,
    "avg_usd": 660.8131,
    "avg_ars": 48189.79,
-   "value_ars": 1015302.0,
-   "value_usd": 581.76,
+   "value_ars": 1025599.0,
+   "value_usd": 587.66,
    "compras": 1,
    "desde": "2026-12-09"
   },
@@ -59,8 +59,8 @@
    "inv_usd": 604.22,
    "avg_usd": 259.7246,
    "avg_ars": 3158.16,
-   "value_ars": 1095369.6,
-   "value_usd": 627.64,
+   "value_ars": 1100475.0,
+   "value_usd": 632.41,
    "compras": 2,
    "desde": "2026-12-09"
   },
@@ -71,8 +71,8 @@
    "inv_usd": 408.01,
    "avg_usd": 12.5542,
    "avg_ars": 11018.57,
-   "value_ars": 719776.2,
-   "value_usd": 412.43,
+   "value_ars": 724750.0,
+   "value_usd": 416.32,
    "compras": 2,
    "desde": "2026-12-09"
   },
@@ -83,8 +83,8 @@
    "inv_usd": 407.41,
    "avg_usd": 138.3663,
    "avg_ars": 13492.84,
-   "value_ars": 715928.24,
-   "value_usd": 410.22,
+   "value_ars": 713380.0,
+   "value_usd": 408.63,
    "compras": 2,
    "desde": "2026-12-09"
   },
@@ -95,8 +95,8 @@
    "inv_usd": 310.3,
    "avg_usd": 775.7435,
    "avg_ars": 272891.07,
-   "value_ars": 474562.94,
-   "value_usd": 271.92,
+   "value_ars": 488500.0,
+   "value_usd": 279.29,
    "compras": 1,
    "desde": "2026-12-22"
   },
@@ -107,8 +107,8 @@
    "inv_usd": 404.66,
    "avg_usd": 33.4429,
    "avg_ars": 5869.72,
-   "value_ars": 809848.16,
-   "value_usd": 464.04,
+   "value_ars": 802835.0,
+   "value_usd": 460.16,
    "compras": 2,
    "desde": "2026-12-09"
   },
@@ -119,8 +119,8 @@
    "inv_usd": 306.06,
    "avg_usd": 183.6346,
    "avg_ars": 107335.47,
-   "value_ars": 613739.2,
-   "value_usd": 351.67,
+   "value_ars": 620125.0,
+   "value_usd": 354.87,
    "compras": 2,
    "desde": "2026-12-09"
   }
